@@ -17,7 +17,7 @@
    - summary:  1–2 sentence description shown on the listing page
    - ogImage:  (optional) social-share image path for this post, e.g.
                'assets/images/Blog/my-post.png'. Omit or set to null to use
-               the site default (assets/images/og-default.png).
+               the site default.
    - content:  Full post in MARKDOWN format
 
 ================================================================ */

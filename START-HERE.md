@@ -62,7 +62,6 @@ For biography, resume, game markup, or the hidden board, edit the appropriate `s
 - No forced scroll interception. Native anchors, browser back, keyboard focus, Escape-to-close dialogs, and touch scrolling remain available.
 - Reduced motion removes transitions and smooth scrolling. The homepage has no continuous animation.
 - The native cursor is used on every device.
-- Social-image references now point to the existing `og-default1.png` asset.
 - The missing `--surface-2` variable is defined.
 - The legacy `Forensics/...` Markdown image path is normalized without rewriting the technical content.
 - All 21 top-level HTML pages use one shared shell. Original browser games retain their controls and local score storage.

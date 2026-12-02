@@ -20,7 +20,7 @@
    - summary:    1–2 sentence description shown on the listing page
    - ogImage:    (optional) social-share image path for this writeup, e.g.
                  'assets/images/CTF/my-writeup.png'. Omit or set to null to
-                 use the site default (assets/images/og-default.png).
+                 use the site default.
    - content:    Full writeup in MARKDOWN format (see examples below)
 
 ================================================================ */

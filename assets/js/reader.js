@@ -24,7 +24,12 @@
   document.querySelector('#reader-summary').textContent = item.summary || '';
   document.querySelector('meta[name="description"]').content = item.summary || item.title;
   document.querySelector('meta[property="og:title"]').content = item.title;
-  document.querySelector('meta[property="og:image"]').content = new URL(imagePath(item.ogImage || 'assets/images/og-default1.png'), 'https://zakhwananuar.my/').href;
+  if (item.ogImage) {
+    const og = document.createElement('meta');
+    og.setAttribute('property', 'og:image');
+    og.content = new URL(imagePath(item.ogImage), 'https://zakhwananuar.my/').href;
+    document.head.appendChild(og);
+  }
   document.querySelector('link[rel="canonical"]').href = isWriteup ? `https://zakhwananuar.my/writeup.html?id=${encodeURIComponent(id)}` : `https://zakhwananuar.my/blog-post.html?id=${encodeURIComponent(id)}`;
   const metadata = [item.date, isWriteup ? `${item.category} / ${item.difficulty}` : item.tags.join(' / '), `${minutes(item.content)} MIN READ`];
   if (isWriteup && item.points != null) metadata.push(`${item.points} POINTS`);

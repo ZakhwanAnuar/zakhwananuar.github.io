@@ -77,7 +77,7 @@ def shell(slug, title, content, datasets=(), legacy=False, extra_scripts=()):
 <title>{escape(title) if slug == 'index' else escape(title) + ' | Zakhwan Anuar'}</title>
 <meta name="description" content="Zakhwan Anuar. Cybersecurity student, builder and CTF player. Projects, investigations, field notes and experiments.">
 <meta property="og:title" content="{escape(title)} | Zakhwan Anuar"><meta property="og:type" content="website">
-<meta property="og:image" content="https://zakhwananuar.my/assets/images/og-default1.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://zakhwananuar.my/{'' if slug == 'index' else slug + '.html'}">
 {'<meta name="robots" content="noindex, nofollow">' if slug in ('waklu', 'notes', '404') else ''}
 <link rel="icon" href="assets/images/favicon.svg"><link rel="stylesheet" href="assets/vendor/icons.css">
@@ -180,12 +180,6 @@ def build():
         (ROOT / f'{slug}.html').write_text(result, encoding='utf-8')
     note = '<main id="content" class="catalog-page"><div class="page-intro"><span class="eyebrow">UNLISTED / A LITTLE NOTE</span><h1>Holla!</h1><p>tell your man and others to join my next workshop yaa &#128541;</p></div><a class="text-link" href="games.html">Back to the playground &#8599;</a></main>'
     (ROOT / 'notes.html').write_text(shell('notes', 'A little note', note), encoding='utf-8')
-    # Correct the original fallback references, including those on hidden pages.
-    for path in [*ROOT.glob('*.html'), * (ROOT / 'assets/js').glob('*.js')]:
-        text = path.read_text(encoding='utf-8')
-        updated = text.replace('og-default.png', 'og-default1.png')
-        if updated != text:
-            path.write_text(updated, encoding='utf-8')
     for script in ('generate_routes.py', 'generate_sitemap.py', 'generate_rss.py'):
         subprocess.run([sys.executable, str(ROOT / 'scripts' / script)], check=True)
     print('Built the site and regenerated clean routes, sitemap, and RSS feed.')
